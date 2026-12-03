@@ -20,14 +20,14 @@
         "psr/log": "^3.0.2"
     },
     "require-dev": {
-        "infection/infection": "^0.35.0",
+        "infection/infection": "^0.35.15",
         "kinetis/cache-redis": "dev-main",
         "kinetis/persistence": "dev-main",
         "kinetis/redis": "dev-main",
         "kinetis/session": "dev-main",
         "phpstan/phpstan": "^2.2.8",
         "phpunit/phpunit": "^13.3.3",
-        "vimeo/psalm": "^7.0"
+        "vimeo/psalm": "^7.24.1"
     },
     "suggest": {
         "kinetis/database-bridge": "Query and transaction spans for the SQL clients it builds, reported through the framework's instrumentation hooks.",
