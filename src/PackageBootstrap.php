@@ -17,7 +17,8 @@ use OpenTelemetry\API\Trace\TracerProviderInterface;
  * the one binding every tracing decorator here resolves. With no
  * `OTEL_EXPORTER_OTLP_ENDPOINT` configured, a no-op provider is bound
  * instead, so those decorators cost near nothing rather than failing to
- * resolve.
+ * resolve. A process that boots once — a console command or a
+ * persistent HTTP worker — logs one line saying which of the two it got.
  */
 final readonly class PackageBootstrap implements PackageBootstrapInterface
 {
@@ -25,6 +26,15 @@ final readonly class PackageBootstrap implements PackageBootstrapInterface
     public function register(AppScope $app, Config $config): void
     {
         $provider = TracerFactory::fromConfig($config);
+
+        // Once per process: the CLI and FrankenPHP worker mode boot once,
+        // while PHP-FPM re-runs this for every request. No PSR-3 logger is
+        // settled before the application's own bootstrap, so the line
+        // goes where the framework's other boot reports go, in the shape
+        // of its default ErrorLogLogger.
+        if (PHP_SAPI === 'cli' || PHP_SAPI === 'frankenphp') {
+            error_log('[info] ' . TracerFactory::statusLine($config));
+        }
 
         if ($provider === null) {
             $app->instance(TracerProviderInterface::class, new NoopTracerProvider());

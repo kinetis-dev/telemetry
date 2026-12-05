@@ -14,6 +14,7 @@
         "kinetis/revolt-http-client": "dev-main",
         "open-telemetry/sdk": "^1.15.0",
         "open-telemetry/exporter-otlp": "^1.4.0",
+        "revolt/event-loop": "^1.0.9",
         "symfony/http-client": "^8.1.13",
         "symfony/http-client-contracts": "^3.7.1",
         "nyholm/psr7": "^1.8.2",
