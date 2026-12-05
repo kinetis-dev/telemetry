@@ -138,10 +138,10 @@ final class TracerFactory
 
         $destination = Redaction::urlAttributes($endpoint);
         $host = $destination['server.address'] ?? null;
+        $port = isset($destination['server.port']) ? ':' . $destination['server.port'] : '';
         $origin = $host === null
             ? 'an endpoint with no host'
-            : ($destination['url.scheme'] ?? '?') . '://' . $host
-                . (isset($destination['server.port']) ? ':' . $destination['server.port'] : '');
+            : ($destination['url.scheme'] ?? '?') . '://' . $host . $port;
 
         return sprintf(
             'Kinetis telemetry: tracing enabled, exporting to %s as service "%s" with sampler %s.',
