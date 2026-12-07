@@ -24,10 +24,10 @@ use function Kinetis\Async\concurrently;
  * Fibers from `FiberPool`, and a runtime may hand the HTTP pipeline a
  * Fiber of its own.
  *
- * Every diagnostic OpenTelemetry raises about context handling — access
+ * Every diagnostic OpenTelemetry raises about context handling (access
  * to an uninitialized Fiber context, and (with assertions on, which is
  * how these run) `DebugScope`'s report of a scope detached out of order,
- * from the wrong execution context, or twice — is captured here as well
+ * from the wrong execution context, or twice) is captured here as well
  * as thrown. Capturing is the load-bearing half:
  * `Kinetis\Instrumentation\Telemetry` contains anything a hook throws,
  * so an exception alone would be swallowed and the defect would pass.

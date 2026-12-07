@@ -12,7 +12,7 @@ use RuntimeException;
 
 /**
  * A PSR-18 client answering with a fixed status (200 by default) or,
- * with `$failWith` set, throwing instead — the error path.
+ * with `$failWith` set, throwing instead: the error path.
  */
 final class FakePsr18Client implements ClientInterface
 {

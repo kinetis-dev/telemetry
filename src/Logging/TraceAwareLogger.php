@@ -15,8 +15,8 @@ use Stringable;
  *
  *     $app->instance(LoggerInterface::class, new TraceAwareLogger($realLogger));
  *
- * With no span recording — telemetry unconfigured, or a log call
- * outside any request — entries pass through untouched.
+ * With no span recording (telemetry unconfigured, or a log call
+ * outside any request), entries pass through untouched.
  */
 final readonly class TraceAwareLogger implements LoggerInterface
 {

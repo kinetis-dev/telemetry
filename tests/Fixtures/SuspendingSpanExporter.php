@@ -13,7 +13,7 @@ use Revolt\EventLoop;
 
 /**
  * Holds each export suspended on the event loop for $seconds before
- * accepting the batch — the shape of an OTLP export awaiting its HTTP
+ * accepting the batch: the shape of an OTLP export awaiting its HTTP
  * response through the Fiber-suspending client.
  */
 final class SuspendingSpanExporter implements SpanExporterInterface

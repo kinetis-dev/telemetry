@@ -29,8 +29,8 @@ use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
  * so a single occurrence anywhere in an exported span is this policy
  * failing rather than a coincidence. Each test drives a real decorator
  * or framework hook with one of them and then reads back everything a
- * collector would receive — span name, attributes, status description,
- * and every event with its own attributes — asserting the value is not
+ * collector would receive (span name, attributes, status description,
+ * and every event with its own attributes), asserting the value is not
  * in any of it, while the same test proves the wrapped cache, client or
  * store was handed the original input unaltered.
  *
@@ -116,8 +116,8 @@ final class DataMinimizationTest extends TracingTestCase
 
     /**
      * The four places an outgoing URL hides a credential or an
-     * identifier — userinfo, a path segment, a query parameter, a
-     * fragment — in one request. Scheme, host and port are what the
+     * identifier (userinfo, a path segment, a query parameter, a
+     * fragment) in one request. Scheme, host and port are what the
      * span keeps, and the wrapped client is handed the URL whole, since
      * it is the one that has to make the call.
      */
@@ -334,7 +334,7 @@ final class DataMinimizationTest extends TracingTestCase
     /**
      * A library, a test double, or a one-off guard routinely throws an
      * anonymous subclass, and PHP names one after the file and the line
-     * it was declared at — a source path, a line number and a NUL byte,
+     * it was declared at: a source path, a line number and a NUL byte,
      * carried in the one attribute OTel reserves for a type. What the
      * span reports is the nearest named ancestor: a reader still tells
      * a `RuntimeException` apart from a `QueryException`, with nothing

@@ -14,7 +14,7 @@ use Psr\SimpleCache\CacheInterface;
 use Throwable;
 
 /**
- * A span per cache operation, wrapping any PSR-16 `CacheInterface` —
+ * A span per cache operation, wrapping any PSR-16 `CacheInterface`,
  * `kinetis/cache-redis`'s `RedisSimpleCache` included. The application
  * that binds the decorator built the inner cache, so it registers that
  * cache's disposal too; the decorator disposes nothing:
@@ -30,7 +30,7 @@ use Throwable;
  *
  * Neither keys nor values travel. A cache key is built from whatever
  * identifies the thing being cached, which is routinely a user id, a
- * tenant, a session id, or a password-reset token — the key is the
+ * tenant, a session id, or a password-reset token; the key is the
  * sensitive part as often as the value is. A span carries a fingerprint
  * of the operation's key list instead, so every span touching the same
  * keys still groups together, plus the batch size for the multi-key
@@ -77,8 +77,8 @@ final class TracingSimpleCache implements CacheInterface
     }
 
     /**
-     * $keys is materialized once, into $keyList, and it's $keyList —
-     * never the original $keys — that's both recorded on the span and
+     * $keys is materialized once, into $keyList, and it's $keyList,
+     * never the original $keys, that's both recorded on the span and
      * delegated to $inner: a Generator or any other non-rewindable
      * Iterator is exhausted the moment `iterator_to_array()` reads it,
      * so passing the original $keys through to $inner afterward would
@@ -97,7 +97,7 @@ final class TracingSimpleCache implements CacheInterface
     /**
      * $values is materialized once, into $valueMap, preserving its own
      * keys (the cache keys PSR-16's `setMultiple()` reads from
-     * `$values`' own iteration keys, not its values) — $valueMap is
+     * `$values`' own iteration keys, not its values); $valueMap is
      * what's delegated to $inner, for the identical exhausted-iterable
      * reason `getMultiple()`'s own docblock explains.
      *
@@ -131,7 +131,7 @@ final class TracingSimpleCache implements CacheInterface
 
     /**
      * $batch marks the three multi-key methods, which carry their key
-     * count as OTel's own `db.operation.batch.size` — a single-key
+     * count as OTel's own `db.operation.batch.size`; a single-key
      * method's count is its name, and `clear()` has no key list to
      * fingerprint at all.
      *

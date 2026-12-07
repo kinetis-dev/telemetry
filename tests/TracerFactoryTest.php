@@ -173,7 +173,7 @@ final class TracerFactoryTest extends TestCase
             'OTEL_TRACES_SAMPLER_ARG' => '0',
         ]));
 
-        // Ratio 0 must drop everything — provable without statistics.
+        // Ratio 0 must drop everything, provable without statistics.
         $result = $sampler->shouldSample(
             \OpenTelemetry\Context\Context::getRoot(),
             'aaaabbbbccccddddaaaabbbbccccdddd',

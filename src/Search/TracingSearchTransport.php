@@ -17,7 +17,7 @@ use Throwable;
 
 /**
  * A client span per search HTTP call, wrapping any PSR-18
- * `ClientInterface` — meant for the seam every engine factory in this
+ * `ClientInterface`, meant for the seam every engine factory in this
  * project exposes via its `$transportDecorator` parameter:
  *
  *     ElasticsearchClientFactory::fromConfig(
@@ -31,16 +31,16 @@ use Throwable;
  *
  * Composed after the factory's own origin, deadline, response bound,
  * Content-Type, auth and TLS options are already applied, so this
- * decorator never has to duplicate that config-reading logic — it only
+ * decorator never has to duplicate that config-reading logic; it only
  * ever sees a fully-configured client.
  *
  * That client reads the status, headers and body before it returns, so
  * unlike `TracingHttpClient`/`TracingResponse` there is no
- * deferred-consumption span lifecycle to manage here — the span starts
+ * deferred-consumption span lifecycle to manage here: the span starts
  * and ends around one call, and a body-phase failure falls inside it.
  *
  * A span is named from the request's method and the action its path
- * performs (`POST /{index}/_search`, `GET /{index}/_doc/{id}`, ...) —
+ * performs (`POST /{index}/_search`, `GET /{index}/_doc/{id}`, ...),
  * legible without parsing the request body's query DSL. Both come from
  * {@see Redaction}'s closed vocabularies: the rest of such a path is
  * index names, aliases and document ids, which identify the records a

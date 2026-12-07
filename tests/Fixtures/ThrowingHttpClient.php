@@ -11,7 +11,7 @@ use Symfony\Contracts\HttpClient\ResponseStreamInterface;
 
 /**
  * An `HttpClientInterface` whose `request()` throws synchronously,
- * immediately — the shape a real client validating options/URLs
+ * immediately: the shape a real client validating options/URLs
  * eagerly (or a decorator failing before ever reaching a transport) can
  * genuinely produce, distinct from `MockHttpClient`'s own
  * always-defer-the-error-to-response-consumption behavior.

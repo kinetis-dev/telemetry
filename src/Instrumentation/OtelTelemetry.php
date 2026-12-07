@@ -21,22 +21,22 @@ use Psr\Http\Message\ServerRequestInterface;
 use Throwable;
 
 /**
- * Turns the framework's instrumentation hooks into OTel spans — what
+ * Turns the framework's instrumentation hooks into OTel spans: what
  * PackageBootstrap swaps into `Telemetry::global()` when an OTLP
  * endpoint is configured.
  *
  * Scope ownership is Fiber-local: OTel's default context storage binds
  * a scope stack to the Fiber that attached it, so a scope attached in
- * one cooperative task is invisible to — and cannot be detached out of
- * order by — a sibling task suspended over the same stretch of time.
+ * one cooperative task is invisible to (and cannot be detached out of
+ * order by) a sibling task suspended over the same stretch of time.
  *
  * Which hooks *activate* their span (making it the parent of whatever
  * starts next) is the load-bearing choice. The nested, same-Fiber pairs
  * activate on whatever context their Fiber already carries: middleware,
  * controller, event/listener, the concurrently() batch, and MCP tool
  * calls. `requestStarted()`, `taskStarted()` and `jobStarted()` activate
- * on a parent context they build themselves — the propagated or root
- * context for a request or a job, the batch span for a task — because
+ * on a parent context they build themselves (the propagated or root
+ * context for a request or a job, the batch span for a task), because
  * each begins on a Fiber whose context may be uninitialized, where
  * reading the ambient context warns instead of answering. Query and
  * inference spans never activate at all: they overlap or interleave
@@ -44,7 +44,7 @@ use Throwable;
  * interleave that Fiber's own stack.
  *
  * The hooks hand over the same operation inputs the decorators see, and
- * they reach a span under the same rules — {@see Redaction} states
+ * they reach a span under the same rules; {@see Redaction} states
  * them: the SQL a driver reports and the path a request arrived on
  * never travel, and neither does the message or stack trace of whatever
  * failure ends a hook pair. The MCP tool name and resource URI are the
@@ -75,7 +75,7 @@ final readonly class OtelTelemetry implements TelemetryInterface
     /**
      * The server span, enclosing the framework's complete global
      * pipeline. It is activated for its duration, which parents every
-     * other span of the request under it — middleware, a query, a queue
+     * other span of the request under it: middleware, a query, a queue
      * push, an outgoing HTTP call, and `concurrently()` tasks through
      * their batch. An incoming `traceparent` header makes it a child of
      * the caller's trace.
@@ -258,7 +258,7 @@ final readonly class OtelTelemetry implements TelemetryInterface
     /**
      * A task begins on its own Fiber, which carries no context of its
      * own, so the batch span reached through $batchToken is the explicit
-     * parent — and the base its scope attaches on. A token that carries
+     * parent, and the base its scope attaches on. A token that carries
      * no span (a backend failure contained by the facade, which hands
      * every task `null`) makes the task a root instead of an orphan.
      */
@@ -337,7 +337,7 @@ final readonly class OtelTelemetry implements TelemetryInterface
     /**
      * A client span under OpenTelemetry's GenAI conventions, named
      * `chat {model}`, carrying the provider, the requested model and the
-     * token usage — never prompt or completion content. It is not
+     * token usage, never prompt or completion content. It is not
      * activated: a streamed inference interleaves with the code reading
      * its chunks, and can end from another call path than the one that
      * started it.
@@ -411,7 +411,7 @@ final readonly class OtelTelemetry implements TelemetryInterface
     public function jobStarted(string $jobClass, string $queue, int $attempt, array $metadata = []): mixed
     {
         // Metadata carried from push() parents this consumer span into
-        // the producer's own trace — one trace across processes. Without
+        // the producer's own trace: one trace across processes. Without
         // it the job roots a trace of its own. Either way the parent is
         // named, which is also the base this span's scope attaches on:
         // a worker's job may begin on a Fiber that carries no context.

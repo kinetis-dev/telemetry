@@ -58,7 +58,7 @@ final class TracingSearchTransportTest extends TracingTestCase
     /**
      * A path made only of index names and document ids names no action,
      * so the span takes the fixed fallback rather than borrowing a
-     * segment — an index name is a business identifier, and a document
+     * segment: an index name is a business identifier, and a document
      * id can be anything the application chose as a key.
      */
     public function test_a_request_with_no_action_segment_falls_back_to_a_fixed_name(): void

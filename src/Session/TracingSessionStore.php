@@ -13,10 +13,10 @@ use OpenTelemetry\API\Trace\TracerProviderInterface;
 use Throwable;
 
 /**
- * A span per session-store call, wrapping any `SessionStoreInterface` —
+ * A span per session-store call, wrapping any `SessionStoreInterface`,
  * `kinetis/session`'s file/Redis/SQL stores included. `SESSION_DRIVER`'s
  * own binding is a lazy factory resolved on first use, so re-binding in
- * `bootstrap.php` replaces it cleanly — the same pattern the session
+ * `bootstrap.php` replaces it cleanly, the same pattern the session
  * package's own docs use for a custom store:
  *
  *     $app->bind(SessionStoreInterface::class, static fn (): TracingSessionStore
@@ -25,8 +25,8 @@ use Throwable;
  *             $app->get(TracerProviderInterface::class),
  *         ));
  *
- * A session id is a bearer credential — whoever holds it can present
- * the cookie and act as that session — so it never travels to a span
+ * A session id is a bearer credential (whoever holds it can present
+ * the cookie and act as that session), so it never travels to a span
  * verbatim, the same reasoning `kinetis/auth`'s `TokenGenerator`/
  * `RevocationStore` never store a raw token either. What goes on the
  * span is the {@see Redaction::fingerprint()} of it: enough to

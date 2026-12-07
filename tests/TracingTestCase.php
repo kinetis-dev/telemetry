@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Collects finished spans in memory, over a fresh instance of the
- * Fiber-bound context storage OpenTelemetry installs by default — the
+ * Fiber-bound context storage OpenTelemetry installs by default, the
  * storage production runs on, reset per test so no scope stack survives
  * from one to the next.
  */

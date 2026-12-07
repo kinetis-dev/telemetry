@@ -9,8 +9,8 @@ use Kinetis\Telemetry\Redaction;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The policy's own unit-level behavior. What it protects — that no
- * decorator lets a real input past it — is asserted end to end in
+ * The policy's own unit-level behavior. What it protects (that no
+ * decorator lets a real input past it) is asserted end to end in
  * {@see DataMinimizationTest}.
  */
 final class RedactionTest extends TestCase
@@ -60,7 +60,7 @@ final class RedactionTest extends TestCase
 
     /**
      * The domain is hashed with the value, so one byte sequence that
-     * reaches spans in two contexts — a cache key that is also a URL —
+     * reaches spans in two contexts (a cache key that is also a URL)
      * carries an unrelated digest in each, and a trace reader cannot
      * join the two by comparing them. The domain is framed the way a
      * member is, so a value naming a domain cannot pose as one either.
@@ -152,7 +152,7 @@ final class RedactionTest extends TestCase
 
     /**
      * A URL `parse_url()` rejects yields no components rather than a
-     * guess at them — the span still carries the fingerprint, which is
+     * guess at them; the span still carries the fingerprint, which is
      * what a decorator sets independently of this.
      */
     public function test_an_unparseable_url_contributes_no_attributes(): void

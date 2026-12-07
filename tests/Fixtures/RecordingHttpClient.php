@@ -12,7 +12,7 @@ use Symfony\Contracts\HttpClient\ResponseStreamInterface;
 
 /**
  * Captures `$options` exactly as `TracingHttpClient::request()` builds
- * it — no normalization of its own, unlike `MockHttpClient` (which runs
+ * it, with no normalization of its own, unlike `MockHttpClient` (which runs
  * every request through Symfony's own `HttpClientTrait::prepareRequest()`,
  * `normalizeHeaders()` included, before a callback ever sees it). A test
  * asserting against `$lastOptions` proves what this decorator itself
@@ -30,7 +30,7 @@ final class RecordingHttpClient implements HttpClientInterface
 
     /**
      * $failWith makes `request()` throw after recording, the shape a
-     * client that validates a URL eagerly produces — and the shape
+     * client that validates a URL eagerly produces, and the shape
      * whose exception message quotes that URL back.
      */
     public function __construct(private readonly ?string $failWith = null) {}

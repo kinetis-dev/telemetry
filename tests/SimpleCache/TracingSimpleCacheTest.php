@@ -64,7 +64,7 @@ final class TracingSimpleCacheTest extends TracingTestCase
 
     /**
      * The fingerprint covers the key list in order, so a batch touching
-     * a different set — or the same keys in a different order — gets a
+     * a different set (or the same keys in a different order) gets a
      * different fingerprint, and one repeated batch groups with itself.
      */
     public function test_the_key_fingerprint_separates_different_key_lists(): void
@@ -98,9 +98,9 @@ final class TracingSimpleCacheTest extends TracingTestCase
     }
 
     /**
-     * An empty batch still reports its size — a `getMultiple([])` that
+     * An empty batch still reports its size (a `getMultiple([])` that
      * reached the cache is a different observation from one that never
-     * ran — and it has no key list to fingerprint.
+     * ran), and it has no key list to fingerprint.
      */
     public function test_an_empty_batch_reports_a_size_with_no_fingerprint(): void
     {
@@ -140,7 +140,7 @@ final class TracingSimpleCacheTest extends TracingTestCase
 
     /**
      * A Generator is exhausted the moment something reads it to
-     * completion — materializing it once for the span attribute must
+     * completion; materializing it once for the span attribute must
      * not leave the inner cache with nothing left to iterate. The inner
      * fixture's own `getMultiple()` does a real `foreach` over whatever
      * it's handed, so an exhausted iterable here would silently return

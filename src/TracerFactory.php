@@ -32,7 +32,7 @@ use Symfony\Component\HttpClient\Psr18Client;
  * Fiber-suspending transport under a finite budget, so a collector that
  * accepts a request and never answers it cannot hold the exporting
  * request open indefinitely. Spans batch in memory and export when the
- * batch fills, when a span ends past the schedule delay, or on shutdown —
+ * batch fills, when a span ends past the schedule delay, or on shutdown:
  * `register_shutdown_function` runs at request end under boot-and-die
  * runtimes and at worker exit under a persistent one, so both shapes
  * flush without configuration. Where the event loop keeps running while
@@ -54,7 +54,7 @@ final class TracerFactory
     private const string DEFAULT_SERVICE_NAME = 'kinetis';
 
     /**
-     * Null when `OTEL_EXPORTER_OTLP_ENDPOINT` isn't set — telemetry is
+     * Null when `OTEL_EXPORTER_OTLP_ENDPOINT` isn't set; telemetry is
      * opt-in per environment, not merely per install.
      */
     public static function fromConfig(Config $config): ?TracerProvider
@@ -68,7 +68,7 @@ final class TracerFactory
         $psr17 = new Psr17Factory();
         // A batch and its headers go only to the configured endpoint: a
         // collector redirect is never followed. One export is one wire
-        // attempt — a timed-out POST may already have been stored by the
+        // attempt: a timed-out POST may already have been stored by the
         // collector, so replaying it is never safe, and the SDK logs the
         // failure and drops the batch instead.
         $transport = new PsrTransportFactory(
@@ -104,11 +104,11 @@ final class TracerFactory
 
     /**
      * Whether this process's event loop runs while it waits for work: a
-     * console process — `queue:work` and `schedule:work` wait through
+     * console process. `queue:work` and `schedule:work` wait through
      * Revolt timers and Fiber-suspending clients. An HTTP worker blocks
-     * outside the loop between requests instead — FrankenPHP in
+     * outside the loop between requests instead (FrankenPHP in
      * `frankenphp_handle_request()`, RoadRunner on its pipe, Lambda on
-     * the Runtime API — and PHP-FPM runs the loop only inside a request.
+     * the Runtime API), and PHP-FPM runs the loop only inside a request.
      * There an idle timer could fire only during a request, and could
      * leave its export suspended when the request returns. The
      * RoadRunner and Lambda signals are the ones `RuntimeDetector` reads.
@@ -153,7 +153,7 @@ final class TracerFactory
 
     /**
      * `OTEL_EXPORTER_OTLP_HEADERS`, the standard `key=value,key2=value2`
-     * format — what a hosted backend's auth rides on (an API-key header
+     * format, what a hosted backend's auth rides on (an API-key header
      * for Honeycomb, Grafana Cloud, or any authenticated collector).
      *
      * @return array<string, string>
@@ -167,7 +167,7 @@ final class TracerFactory
     /**
      * `OTEL_TRACES_SAMPLER` (+ `OTEL_TRACES_SAMPLER_ARG` for the ratio
      * samplers), the standard names. Unset keeps the spec's own default,
-     * `parentbased_always_on` — every span sampled, which is also what
+     * `parentbased_always_on`: every span sampled, which is also what
      * this provider did before sampling was configurable. An
      * unrecognized name throws naming the valid set, never a silent
      * fallback to a sampler that wasn't asked for.
@@ -184,7 +184,7 @@ final class TracerFactory
             'parentbased_always_off' => new ParentBased(new AlwaysOffSampler()),
             'parentbased_traceidratio' => new ParentBased(new TraceIdRatioBasedSampler(self::ratioArg($config))),
             default => throw new InvalidArgumentException(
-                "Unknown OTEL_TRACES_SAMPLER \"{$name}\" — valid values: always_on, always_off, traceidratio, "
+                "Unknown OTEL_TRACES_SAMPLER \"{$name}\"; valid values: always_on, always_off, traceidratio, "
                 . 'parentbased_always_on, parentbased_always_off, parentbased_traceidratio.',
             ),
         };

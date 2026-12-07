@@ -162,8 +162,8 @@ final class TracingHttpClientTest extends TracingTestCase
 
     /**
      * The `headers` option is an iterable under the contract, not only
-     * an array. A generator is walked exactly once — the only way it
-     * can be walked at all — and what it yielded reaches $inner with
+     * an array. A generator is walked exactly once (the only way it
+     * can be walked at all), and what it yielded reaches $inner with
      * the stale propagation entry gone and the fresh one appended.
      */
     public function test_a_generator_headers_option_is_consumed_once_and_reaches_the_inner_client(): void
@@ -209,7 +209,7 @@ final class TracingHttpClientTest extends TracingTestCase
 
         // A bare MockResponse (not one issued through MockHttpClient's
         // own pipeline) can't have its body read, so the span is ended
-        // via the discard-and-collect path instead — exactly the same
+        // via the discard-and-collect path instead, exactly the same
         // mechanism test_a_discarded_response_still_ends_its_span
         // already relies on.
         $response = new TracingHttpClient($inner, $this->tracerProvider)->request('GET', 'https://api.test/', [
@@ -344,7 +344,7 @@ final class TracingHttpClientTest extends TracingTestCase
 
     /**
      * Distinct from the transport-failure test above: `request()` here
-     * throws immediately, synchronously — `MockHttpClient` can only ever
+     * throws immediately, synchronously; `MockHttpClient` can only ever
      * defer an error to response consumption, so this needs a hand-
      * written `HttpClientInterface` fixture to reach the path at all.
      * With no `TracingResponse` ever constructed, nothing but this

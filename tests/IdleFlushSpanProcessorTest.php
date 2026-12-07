@@ -20,7 +20,7 @@ use Revolt\EventLoop;
 /**
  * Starts each test with no event-loop callbacks, on the production
  * Fiber-bound context storage, and fails on any warning OpenTelemetry
- * raises — a flush from a callback Fiber that reads an uninitialized
+ * raises: a flush from a callback Fiber that reads an uninitialized
  * context warns rather than throws.
  */
 final class IdleFlushSpanProcessorTest extends TestCase

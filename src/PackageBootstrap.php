@@ -13,12 +13,12 @@ use OpenTelemetry\API\Trace\NoopTracerProvider;
 use OpenTelemetry\API\Trace\TracerProviderInterface;
 
 /**
- * Registers `TracerProviderInterface` on the application container —
+ * Registers `TracerProviderInterface` on the application container:
  * the one binding every tracing decorator here resolves. With no
  * `OTEL_EXPORTER_OTLP_ENDPOINT` configured, a no-op provider is bound
  * instead, so those decorators cost near nothing rather than failing to
- * resolve. A process that boots once — a console command or a
- * persistent HTTP worker — logs one line saying which of the two it got.
+ * resolve. A process that boots once (a console command or a
+ * persistent HTTP worker) logs one line saying which of the two it got.
  */
 final readonly class PackageBootstrap implements PackageBootstrapInterface
 {
@@ -45,7 +45,7 @@ final readonly class PackageBootstrap implements PackageBootstrapInterface
         $app->instance(TracerProviderInterface::class, $provider);
         // The framework's instrumentation hooks all fire through this
         // process-wide holder; swapping the backend here is what turns
-        // them into spans everywhere at once — entry points, drivers,
+        // them into spans everywhere at once: entry points, drivers,
         // and the queue worker included, regardless of what was
         // constructed before this bootstrap ran.
         Telemetry::global()->swap(new OtelTelemetry($provider));

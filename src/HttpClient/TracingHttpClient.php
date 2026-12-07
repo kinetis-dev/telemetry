@@ -19,7 +19,7 @@ use Throwable;
 /**
  * A client span per outgoing request, plus `traceparent` injection so
  * the downstream service joins the trace. Wraps any Symfony
- * `HttpClientInterface` — hand it to `Http` as its transport:
+ * `HttpClientInterface`; hand it to `Http` as its transport:
  *
  *     $app->instance(Http::class, new Http(new TracingHttpClient(
  *         AmpHttpClientFactory::create(),
@@ -28,13 +28,13 @@ use Throwable;
  *
  * Requests here return immediately and complete later, so the span
  * ends when the response is actually consumed (or errors), not when
- * `request()` returns — otherwise every span would report near-zero
+ * `request()` returns; otherwise every span would report near-zero
  * duration. When composing with `Http::withRetries()`, wrap this
  * decorator first and add retries on top: each attempt then gets its
  * own span, so the failure that triggered a retry stays visible.
  *
  * The URL and the method reach `$inner` exactly as the caller wrote
- * them, and reach the span only through {@see Redaction} — scheme,
+ * them, and reach the span only through {@see Redaction}: scheme,
  * host and port from the URL, the method from a closed vocabulary. An
  * outgoing URL is caller-supplied and holds a credential often enough
  * that no other part of it can travel: `https://user:pass@host/`, an
@@ -74,9 +74,9 @@ final readonly class TracingHttpClient implements HttpClientInterface
         $headers = $options['headers'] ?? [];
 
         // This decorator owns the W3C propagation headers for the span
-        // it just created: a stale traceparent/tracestate — the
+        // it just created: a stale traceparent/tracestate (the
         // caller's, or one a retried request still carries from a prior
-        // attempt — is dropped rather than left alongside the new one,
+        // attempt) is dropped rather than left alongside the new one,
         // since multiple traceparent values on one request are
         // ambiguous. The contract's `headers` option is an iterable;
         // anything else is out of contract and reaches $inner for it to
@@ -86,7 +86,7 @@ final readonly class TracingHttpClient implements HttpClientInterface
         }
 
         // request() is allowed to throw synchronously (an invalid
-        // option/URL, a decorator that validates eagerly) — caught here
+        // option/URL, a decorator that validates eagerly), caught here
         // specifically because TracingResponse's own deferred lifecycle
         // (its guarded()/finish() pair) never comes into existence when
         // that happens, so nothing else would ever end this span. A
@@ -114,7 +114,7 @@ final readonly class TracingHttpClient implements HttpClientInterface
 
         // Symfony clients only stream responses they created themselves,
         // so the wrappers are unwrapped here. Their spans then end on
-        // destruct rather than on a read through the wrapper — stream
+        // destruct rather than on a read through the wrapper; stream
         // consumers get coarser span timing, disclosed in TracingResponse.
         $unwrapped = [];
 
@@ -137,7 +137,7 @@ final readonly class TracingHttpClient implements HttpClientInterface
     /**
      * One pass over $headers, dropping every entry whose own name is
      * one of `TraceContextPropagator::FIELDS` and appending $carrier's
-     * freshly injected values afterward — a carrier only ever carries
+     * freshly injected values afterward; a carrier only ever carries
      * at most one of each field, so nothing there can collide.
      *
      * A name comes from an associative key, or from the prefix before

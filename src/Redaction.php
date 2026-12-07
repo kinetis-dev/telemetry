@@ -16,30 +16,30 @@ use Throwable;
  *
  * The rule: a span describes an operation, never the data the operation
  * carried. A trace is exported to a third-party backend, retained
- * there, and readable by everyone with access to it — a wider audience
+ * there, and readable by everyone with access to it, a wider audience
  * than the database, cache, or upstream service the input was addressed
  * to. So a SQL statement, a cache key, a URL path, a URL's userinfo,
  * query string or fragment, and a bound parameter value all stop at
  * this boundary. What crosses it is one of four shapes:
  *
- * - a **fingerprint** — a SHA-256 prefix standing in for the value
+ * - a **fingerprint**: a SHA-256 prefix standing in for the value
  *   within one {@see FingerprintDomain}, so spans for one statement,
  *   key set, or URL group together;
- * - a **count** — how many parameters a statement bound, how many keys
+ * - a **count**: how many parameters a statement bound, how many keys
  *   a batch touched;
- * - a **fixed-vocabulary descriptor** — a SQL keyword from
+ * - a **fixed-vocabulary descriptor**: a SQL keyword from
  *   {@see self::SQL_OPERATIONS}, an HTTP method from
  *   {@see self::HTTP_METHODS}, a search action from
  *   {@see self::SEARCH_ACTIONS}. A value outside its vocabulary
  *   resolves to that vocabulary's own fallback, never to itself, which
  *   is what keeps caller-supplied text out of span names and out of a
  *   backend's grouping cardinality;
- * - a **destination component** — the scheme, host and port
+ * - a **destination component**: the scheme, host and port
  *   {@see urlAttributes()} reads out of a URL. These are open-ended
  *   strings, not a closed vocabulary: what bounds them is that they
  *   name which service a call was addressed to, which comes from a
  *   deployment's own topology, while everything the call said to that
- *   service — path, query string, userinfo, fragment — stays behind.
+ *   service (path, query string, userinfo, fragment) stays behind.
  *   The cardinality they add is the number of hosts an application
  *   talks to.
  *
@@ -53,7 +53,7 @@ use Throwable;
  * failing statement and its literal values, and a stack trace carries
  * the arguments each frame was called with. {@see recordFailure()} is
  * what every decorator in this package reports a failure through, and
- * it records the exception's type and nothing else — the same choice
+ * it records the exception's type and nothing else, the same choice
  * core's `Kinetis\Instrumentation\Telemetry` makes, for the same
  * reason, when it reports a contained backend failure. That type comes
  * from {@see exceptionType()} rather than off the object, since PHP
@@ -81,8 +81,8 @@ final class Redaction
 
     /**
      * The methods OTel's HTTP conventions name, which are also the only
-     * ones this package puts on a span. Anything else — a typo, a
-     * WebDAV verb, a string a caller assembled — becomes
+     * ones this package puts on a span. Anything else (a typo, a
+     * WebDAV verb, a string a caller assembled) becomes
      * {@see METHOD_OTHER}.
      *
      * @var list<non-empty-string>
@@ -111,7 +111,7 @@ final class Redaction
     public const string SEARCH_ACTION_OTHER = 'request';
 
     /**
-     * The REST actions OpenSearch and Elasticsearch answer — the
+     * The REST actions OpenSearch and Elasticsearch answer: the
      * `_`-prefixed segment that says what a request does, as opposed to
      * the index names and document ids around it. Only a segment in this
      * list names a span; every other path, including one made entirely
@@ -144,7 +144,7 @@ final class Redaction
      *
      * This is pseudonymous correlation data, not a secret. The digest
      * is unkeyed, so anyone holding a candidate value can confirm it by
-     * hashing it — a value drawn from a small or enumerable set (a
+     * hashing it; a value drawn from a small or enumerable set (a
      * sequential id, an address from a known list) stays guessable. The
      * guarantee is that the value is absent from the trace, not that it
      * becomes unknowable to someone who can already enumerate it.
@@ -185,7 +185,7 @@ final class Redaction
      * $method as one of {@see HTTP_METHODS}, matched after uppercasing
      * so that a lowercase `get` reads as `GET` rather than as an
      * unknown verb, and {@see METHOD_OTHER} for everything else. The
-     * value handed to the wrapped client or handler is untouched — this
+     * value handed to the wrapped client or handler is untouched; this
      * governs only what a span says.
      *
      * @return non-empty-string
@@ -213,7 +213,7 @@ final class Redaction
 
     /**
      * The keyword $sql opens with when it is one this package names
-     * spans after, and `SQL` for everything else — including a
+     * spans after, and `SQL` for everything else, including a
      * statement whose first word is not a keyword at all.
      *
      * @return non-empty-string
@@ -290,7 +290,7 @@ final class Redaction
     }
 
     /**
-     * Marks $span as failed and records $e's type — as the status
+     * Marks $span as failed and records $e's type: as the status
      * description, and as an `exception` event's `exception.type`, the
      * attribute OTel's own exception convention names it under. The
      * message and the stack trace stay off the span; see this class's
@@ -312,8 +312,8 @@ final class Redaction
      * declared at (`Foo@anonymous\0/app/src/Bar.php:12$0`), so
      * exporting one verbatim would put a source path, a line number and
      * a NUL byte on every span a library or a test double failed. Its
-     * nearest named ancestor is what a reader can act on — an anonymous
-     * `RuntimeException` subclass reports `RuntimeException` — and is a
+     * nearest named ancestor is what a reader can act on (an anonymous
+     * `RuntimeException` subclass reports `RuntimeException`) and is a
      * name PHP itself declared, never anything a request supplied.
      *
      * Any resolved name is confirmed against PHP's own class-name

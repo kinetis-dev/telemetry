@@ -22,8 +22,8 @@ use Throwable;
  * The SDK processor has no timer of its own: it exports only when a span
  * ends past the delay, when the batch fills, or on flush. This arms one
  * unreferenced Revolt timer per pending batch, so a worker whose loop
- * keeps running while it waits for work — `queue:work`, `schedule:work`
- * — exports finished spans within the delay instead of at the next
+ * keeps running while it waits for work (`queue:work`, `schedule:work`)
+ * exports finished spans within the delay instead of at the next
  * span or at exit. Unreferenced, the timer never keeps the loop alive
  * and never delays the process from ending. The callback holds only this
  * processor.

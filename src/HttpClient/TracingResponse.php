@@ -12,7 +12,7 @@ use Throwable;
 
 /**
  * Ends {@see TracingHttpClient}'s span when the response is actually
- * consumed — a full body read (`getContent()`/`toArray()`), an error,
+ * consumed: a full body read (`getContent()`/`toArray()`), an error,
  * a `cancel()`, or, as the safety net, this wrapper being discarded
  * unread. `getStatusCode()`/`getHeaders()` only wait for headers, so
  * they record the status onto the span without ending it: the body may
@@ -113,7 +113,7 @@ final class TracingResponse implements ResponseInterface
             return $operation();
         } catch (Throwable $e) {
             // A transport exception names the URL it failed to reach,
-            // so only its class reaches the span — the same rule
+            // so only its class reaches the span, the same rule
             // TracingHttpClient's own synchronous catch follows.
             Redaction::recordFailure($this->span, $e);
             $this->finish();
