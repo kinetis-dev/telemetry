@@ -104,14 +104,17 @@ final class TracerFactory
 
     /**
      * Whether this process's event loop runs while it waits for work: a
-     * console process. `queue:work` and `schedule:work` wait through
-     * Revolt timers and Fiber-suspending clients. An HTTP worker blocks
-     * outside the loop between requests instead (FrankenPHP in
+     * process on the CLI SAPI that is not a RoadRunner or Lambda worker.
+     * That is a console process (`queue:work` and `schedule:work` wait
+     * through Revolt timers and Fiber-suspending clients) or an amphp
+     * server process, which waits for connections on the loop. An HTTP
+     * worker that blocks outside the loop between requests (FrankenPHP in
      * `frankenphp_handle_request()`, RoadRunner on its pipe, Lambda on
-     * the Runtime API), and PHP-FPM runs the loop only inside a request.
-     * There an idle timer could fire only during a request, and could
-     * leave its export suspended when the request returns. The
-     * RoadRunner and Lambda signals are the ones `RuntimeDetector` reads.
+     * the Runtime API) and PHP-FPM, which runs the loop only inside a
+     * request, answer false: there an idle timer could fire only during a
+     * request, and could leave its export suspended when the request
+     * returns. The RoadRunner and Lambda signals are the ones
+     * `RuntimeDetector` reads.
      */
     private static function loopRunsWhileIdle(): bool
     {

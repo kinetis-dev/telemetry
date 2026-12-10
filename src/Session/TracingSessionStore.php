@@ -14,10 +14,11 @@ use Throwable;
 
 /**
  * A span per session-store call, wrapping any `SessionStoreInterface`,
- * `kinetis/session`'s file/Redis/SQL stores included. `SESSION_DRIVER`'s
- * own binding is a lazy factory resolved on first use, so re-binding in
- * `bootstrap.php` replaces it cleanly, the same pattern the session
- * package's own docs use for a custom store:
+ * `kinetis/session`'s file/Redis/SQL stores included. `bootstrap.php`
+ * runs after the package binds `SESSION_DRIVER`'s store, so re-binding
+ * there replaces it before it is built, the same pattern the session
+ * package's own docs use for a custom store (wrap an SQL store with
+ * `eager: true` so its connection still opens at boot):
  *
  *     $app->bind(SessionStoreInterface::class, static fn (): TracingSessionStore
  *         => new TracingSessionStore(
