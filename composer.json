@@ -28,7 +28,7 @@
         "kinetis/session": "dev-main",
         "phpstan/phpstan": "^2.4.0",
         "phpunit/phpunit": "^13.5.1",
-        "vimeo/psalm": "^7.29.0"
+        "vimeo/psalm": "^7.35.0"
     },
     "suggest": {
         "kinetis/database-bridge": "Query and transaction spans for the SQL clients it builds, reported through the framework's instrumentation hooks.",
