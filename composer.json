@@ -12,12 +12,12 @@
         "php": ">=8.4 <8.6",
         "kinetis/framework": "dev-main",
         "kinetis/revolt-http-client": "dev-main",
-        "open-telemetry/sdk": "^1.15.0",
-        "open-telemetry/exporter-otlp": "^1.4.0",
-        "revolt/event-loop": "^1.0.9",
-        "symfony/http-client": "^8.1.13",
-        "symfony/http-client-contracts": "^3.7.1",
-        "nyholm/psr7": "^1.8.2",
+        "open-telemetry/sdk": "^1.19.0",
+        "open-telemetry/exporter-otlp": "^1.7.0",
+        "revolt/event-loop": "^1.1.0",
+        "symfony/http-client": "^8.2.1",
+        "symfony/http-client-contracts": "^3.8.1",
+        "nyholm/psr7": "^1.8.3",
         "psr/log": "^3.0.2"
     },
     "require-dev": {
@@ -27,8 +27,8 @@
         "kinetis/redis": "dev-main",
         "kinetis/session": "dev-main",
         "phpstan/phpstan": "^2.4.0",
-        "phpunit/phpunit": "^13.5.1",
-        "vimeo/psalm": "^7.35.0"
+        "phpunit/phpunit": "^13.5.2",
+        "vimeo/psalm": "^7.38.0"
     },
     "suggest": {
         "kinetis/database-bridge": "Query and transaction spans for the SQL clients it builds, reported through the framework's instrumentation hooks.",
