@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a25eada1e8a27ec75806bb1e10d5ee05",
+    "content-hash": "ab892442b5d64866e494979c98086b90",
     "packages": [
         {
             "name": "amphp/amp",
@@ -1344,13 +1344,14 @@
             "dist": {
                 "type": "path",
                 "url": "../framework",
-                "reference": "ee75e8417e43dfbbacbbe9f53982495ac3b25aec"
+                "reference": "70c36f934a57822db43b69c4f1ded65b2bfbfec9"
             },
             "require": {
                 "ext-fileinfo": "*",
+                "ext-mbstring": "*",
                 "nyholm/psr7": "^1.8.3",
                 "nyholm/psr7-server": "^1.1.0",
-                "php": ">=8.4 <8.6",
+                "php": ">=8.5 <8.7",
                 "psr/container": "^2.0.2",
                 "psr/event-dispatcher": "^1.0.0",
                 "psr/http-message": "^2.0",
@@ -1368,7 +1369,7 @@
                 "vimeo/psalm": "^7.38.0"
             },
             "suggest": {
-                "ext-event": "An OS-native Revolt event-loop backend (epoll), removing select()'s 1024 fd-number ceiling. Needed under the amphp runtime, whose loop watches every client connection, and when the loop watches real sockets (native Postgres driver, Redis, HTTP client) in a FrankenPHP worker process; a MySQL-only FrankenPHP deployment does not need it. ext-uv/ext-ev work equally."
+                "ext-event": "An OS-native Revolt event-loop backend (epoll). Required on PHP 8.5 to lift select()'s 1024 fd-number ceiling under the amphp runtime, whose loop watches every client connection, and when the loop watches real sockets (native Postgres driver, Redis, HTTP client) in a FrankenPHP worker process; a MySQL-only FrankenPHP deployment does not need it. On PHP 8.6, Revolt's built-in polling driver lifts the ceiling without an extension. ext-uv/ext-ev work equally."
             },
             "bin": [
                 "bin/kinetis"
@@ -1409,12 +1410,12 @@
             "dist": {
                 "type": "path",
                 "url": "../revolt-http-client",
-                "reference": "470850b782f68a7012acf99abd0b01a04068db52"
+                "reference": "e58c0158c3ab2cc76f903954de0befa0e789b0d1"
             },
             "require": {
                 "amphp/http-client": "^5.3.8",
                 "ext-zlib": "*",
-                "php": ">=8.4 <8.6",
+                "php": ">=8.5 <8.7",
                 "revolt/event-loop": "^1.1.0",
                 "symfony/http-client": "^8.2.1",
                 "symfony/http-client-contracts": "^3.8.1"
@@ -5141,7 +5142,7 @@
             "dist": {
                 "type": "path",
                 "url": "../cache-redis",
-                "reference": "7c2d495eab3ed200c40b658beadd4af1685d3e5a"
+                "reference": "f504392e827e591ceef053b28583a48cf7c24bf8"
             },
             "require": {
                 "amphp/amp": "^3.1.3",
@@ -5150,7 +5151,7 @@
                 "amphp/socket": "^2.4.2",
                 "kinetis/framework": "dev-main",
                 "kinetis/redis": "dev-main",
-                "php": ">=8.4 <8.6"
+                "php": ">=8.5 <8.7"
             },
             "require-dev": {
                 "infection/infection": "^0.35.15",
@@ -5191,10 +5192,10 @@
             "dist": {
                 "type": "path",
                 "url": "../persistence",
-                "reference": "431a0cc5f1b662c187e9eaf424cf648bb729ea13"
+                "reference": "6024a1f28ecb439d0e613e64a0822b89ed4dbb0d"
             },
             "require": {
-                "php": ">=8.4 <8.6",
+                "php": ">=8.5 <8.7",
                 "psr/log": "^3.0.2",
                 "revolt/event-loop": "^1.1.0"
             },
@@ -5245,13 +5246,13 @@
             "dist": {
                 "type": "path",
                 "url": "../redis",
-                "reference": "cb57c364de1ef74041258956a9ac36273bf5fcfe"
+                "reference": "690b645ee9d5663ccae00ad5dc0f6feefa139ab8"
             },
             "require": {
                 "amphp/amp": "^3.1.3",
                 "amphp/redis": "^2.0.4",
                 "amphp/socket": "^2.4.2",
-                "php": ">=8.4 <8.6",
+                "php": ">=8.5 <8.7",
                 "revolt/event-loop": "^1.1.0"
             },
             "require-dev": {
@@ -5294,11 +5295,11 @@
             "dist": {
                 "type": "path",
                 "url": "../session",
-                "reference": "b2ffa1973561a5fa7428004161460b4ef8c35648"
+                "reference": "c1d41bc655e3392a77e5572a5de13ff76f44b259"
             },
             "require": {
                 "kinetis/framework": "dev-main",
-                "php": ">=8.4 <8.6",
+                "php": ">=8.5 <8.7",
                 "psr/http-message": "^2.0",
                 "psr/http-server-middleware": "^1.0.2",
                 "psr/simple-cache": "^3.0.0"
@@ -9796,7 +9797,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4 <8.6"
+        "php": ">=8.5 <8.7"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"
