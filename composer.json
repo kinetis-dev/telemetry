@@ -26,8 +26,8 @@
         "kinetis/persistence": "dev-main",
         "kinetis/redis": "dev-main",
         "kinetis/session": "dev-main",
-        "phpstan/phpstan": "^2.4.0",
-        "phpunit/phpunit": "^13.5.4",
+        "phpstan/phpstan": "^2.4.1",
+        "phpunit/phpunit": "^13.5.6",
         "vimeo/psalm": "^7.49.0"
     },
     "suggest": {
