@@ -349,7 +349,7 @@ final readonly class OtelTelemetry implements TelemetryInterface
             $model === '' ? 'chat' : "chat {$model}",
             [
                 'gen_ai.operation.name' => 'chat',
-                'gen_ai.system' => $system,
+                'gen_ai.provider.name' => $system,
                 'gen_ai.request.model' => $model,
             ],
             kind: SpanKind::KIND_CLIENT,

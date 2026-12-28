@@ -224,7 +224,7 @@ final class OtelTelemetryTest extends TracingTestCase
         self::assertSame($server->getSpanId(), $inference->getParentSpanId());
         self::assertSame([
             'gen_ai.operation.name' => 'chat',
-            'gen_ai.system' => 'openai',
+            'gen_ai.provider.name' => 'openai',
             'gen_ai.request.model' => 'gpt-4o-mini',
             'gen_ai.usage.input_tokens' => 12,
             'gen_ai.usage.output_tokens' => 7,
