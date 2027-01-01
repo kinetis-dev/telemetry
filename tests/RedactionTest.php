@@ -129,6 +129,7 @@ final class RedactionTest extends TestCase
     {
         self::assertSame('GET', Redaction::httpMethod('GET'));
         self::assertSame('DELETE', Redaction::httpMethod('delete'));
+        self::assertSame('QUERY', Redaction::httpMethod('QUERY'));
         self::assertSame(Redaction::METHOD_OTHER, Redaction::httpMethod('PROPFIND'));
         self::assertSame(Redaction::METHOD_OTHER, Redaction::httpMethod(''));
         self::assertSame(Redaction::METHOD_OTHER, Redaction::httpMethod('GET /secret HTTP/1.1'));

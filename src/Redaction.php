@@ -88,7 +88,7 @@ final class Redaction
      * @var list<non-empty-string>
      */
     private const array HTTP_METHODS = [
-        'CONNECT', 'DELETE', 'GET', 'HEAD', 'OPTIONS', 'PATCH', 'POST', 'PUT', 'TRACE',
+        'CONNECT', 'DELETE', 'GET', 'HEAD', 'OPTIONS', 'PATCH', 'POST', 'PUT', 'QUERY', 'TRACE',
     ];
 
     /**
