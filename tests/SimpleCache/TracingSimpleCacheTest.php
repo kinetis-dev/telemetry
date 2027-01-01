@@ -175,6 +175,24 @@ final class TracingSimpleCacheTest extends TracingTestCase
         self::assertSame(3, $this->span()->getAttributes()->get('db.operation.batch.size'));
     }
 
+    /**
+     * PHP stores a numeric key such as "42" as an int in an array, and
+     * the span fingerprints it as the string the caller wrote.
+     */
+    public function test_set_multiple_fingerprints_a_numeric_key_as_its_string(): void
+    {
+        $inner = new FakeSimpleCache();
+        $cache = new TracingSimpleCache($inner, $this->tracerProvider);
+
+        self::assertTrue($cache->setMultiple(['42' => 'answer', 'a' => '1']));
+
+        self::assertSame('answer', $inner->get('42'));
+        self::assertSame(
+            Redaction::fingerprint(FingerprintDomain::CacheKeys, '42', 'a'),
+            $this->span()->getAttributes()->get('kinetis.cache.key_fingerprint'),
+        );
+    }
+
     public function test_delete_multiple_with_a_generator_still_reaches_the_inner_cache_complete(): void
     {
         $inner = new FakeSimpleCache();

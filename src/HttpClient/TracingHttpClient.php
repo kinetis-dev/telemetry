@@ -56,7 +56,7 @@ final readonly class TracingHttpClient implements HttpClientInterface
     }
 
     /**
-     * @param array<string, mixed> $options
+     * @param array<mixed> $options
      */
     #[\Override]
     public function request(string $method, string $url, array $options = []): ResponseInterface
@@ -70,6 +70,7 @@ final readonly class TracingHttpClient implements HttpClientInterface
 
         $carrier = [];
         TraceContextPropagator::getInstance()->inject($carrier, context: $span->storeInContext(Context::getCurrent()));
+        /** @var array<string, string> $carrier the propagator's default setter writes header names and values */
 
         $headers = $options['headers'] ?? [];
 
@@ -126,7 +127,7 @@ final readonly class TracingHttpClient implements HttpClientInterface
     }
 
     /**
-     * @param array<string, mixed> $options
+     * @param array<mixed> $options
      */
     #[\Override]
     public function withOptions(array $options): static

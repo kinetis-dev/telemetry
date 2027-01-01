@@ -101,13 +101,14 @@ final class TracingSimpleCache implements CacheInterface
      * what's delegated to $inner, for the identical exhausted-iterable
      * reason `getMultiple()`'s own docblock explains.
      *
-     * @param iterable<string, mixed> $values
+     * @param iterable<mixed, mixed> $values
      */
     #[\Override]
     public function setMultiple(iterable $values, DateInterval|int|null $ttl = null): bool
     {
         $valueMap = is_array($values) ? $values : iterator_to_array($values);
-        $keyList = array_keys($valueMap);
+        // PHP keeps a numeric-string key such as "42" as an int.
+        $keyList = array_map(static fn (int|string $key): string => (string) $key, array_keys($valueMap));
 
         return $this->traced('setMultiple', $keyList, fn (): bool => $this->inner->setMultiple($valueMap, $ttl), batch: true);
     }

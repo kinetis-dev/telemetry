@@ -395,6 +395,7 @@ final readonly class OtelTelemetry implements TelemetryInterface
         $carrier = [];
         TraceContextPropagator::getInstance()->inject($carrier, context: $span->storeInContext(Context::getCurrent()));
 
+        /** @var array<string, string> $carrier the propagator's default setter writes header names and values */
         return $carrier;
     }
 
@@ -475,11 +476,13 @@ final readonly class OtelTelemetry implements TelemetryInterface
 
     private function end(mixed $token, ?Throwable $failure): void
     {
-        if (!\is_array($token) || !($token[0] ?? null) instanceof SpanInterface) {
+        $span = \is_array($token) ? $token[0] ?? null : null;
+
+        if (!$span instanceof SpanInterface) {
             return;
         }
 
-        [$span, $scope] = $token;
+        $scope = $token[1] ?? null;
 
         if ($failure !== null) {
             Redaction::recordFailure($span, $failure);

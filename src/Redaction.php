@@ -168,7 +168,6 @@ final class Redaction
             $framed .= self::frame($value);
         }
 
-        /** @var non-empty-string */
         return substr(hash('sha256', $framed), 0, self::FINGERPRINT_LENGTH);
     }
 

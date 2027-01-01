@@ -23,7 +23,7 @@ final readonly class TraceAwareLogger implements LoggerInterface
     public function __construct(private LoggerInterface $inner) {}
 
     /**
-     * @param array<string, mixed> $context
+     * @param array<mixed> $context
      */
     #[\Override]
     public function emergency(string|Stringable $message, array $context = []): void
@@ -32,7 +32,7 @@ final readonly class TraceAwareLogger implements LoggerInterface
     }
 
     /**
-     * @param array<string, mixed> $context
+     * @param array<mixed> $context
      */
     #[\Override]
     public function alert(string|Stringable $message, array $context = []): void
@@ -41,7 +41,7 @@ final readonly class TraceAwareLogger implements LoggerInterface
     }
 
     /**
-     * @param array<string, mixed> $context
+     * @param array<mixed> $context
      */
     #[\Override]
     public function critical(string|Stringable $message, array $context = []): void
@@ -50,7 +50,7 @@ final readonly class TraceAwareLogger implements LoggerInterface
     }
 
     /**
-     * @param array<string, mixed> $context
+     * @param array<mixed> $context
      */
     #[\Override]
     public function error(string|Stringable $message, array $context = []): void
@@ -59,7 +59,7 @@ final readonly class TraceAwareLogger implements LoggerInterface
     }
 
     /**
-     * @param array<string, mixed> $context
+     * @param array<mixed> $context
      */
     #[\Override]
     public function warning(string|Stringable $message, array $context = []): void
@@ -68,7 +68,7 @@ final readonly class TraceAwareLogger implements LoggerInterface
     }
 
     /**
-     * @param array<string, mixed> $context
+     * @param array<mixed> $context
      */
     #[\Override]
     public function notice(string|Stringable $message, array $context = []): void
@@ -77,7 +77,7 @@ final readonly class TraceAwareLogger implements LoggerInterface
     }
 
     /**
-     * @param array<string, mixed> $context
+     * @param array<mixed> $context
      */
     #[\Override]
     public function info(string|Stringable $message, array $context = []): void
@@ -86,7 +86,7 @@ final readonly class TraceAwareLogger implements LoggerInterface
     }
 
     /**
-     * @param array<string, mixed> $context
+     * @param array<mixed> $context
      */
     #[\Override]
     public function debug(string|Stringable $message, array $context = []): void
@@ -95,7 +95,7 @@ final readonly class TraceAwareLogger implements LoggerInterface
     }
 
     /**
-     * @param array<string, mixed> $context
+     * @param array<mixed> $context
      */
     #[\Override]
     public function log(mixed $level, string|Stringable $message, array $context = []): void
@@ -104,8 +104,8 @@ final readonly class TraceAwareLogger implements LoggerInterface
     }
 
     /**
-     * @param array<string, mixed> $context
-     * @return array<string, mixed>
+     * @param array<mixed> $context
+     * @return array<mixed>
      */
     private function withTrace(array $context): array
     {
