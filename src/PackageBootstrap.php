@@ -18,7 +18,8 @@ use OpenTelemetry\API\Trace\TracerProviderInterface;
  * `OTEL_EXPORTER_OTLP_ENDPOINT` configured, a no-op provider is bound
  * instead, so those decorators cost near nothing rather than failing to
  * resolve. A process that boots once (a console command or a
- * persistent HTTP worker) logs one line saying which of the two it got.
+ * persistent HTTP worker) logs one line saying which of the two it got,
+ * unless `TELEMETRY_BOOT_STATUS_LINE` is false.
  */
 final readonly class PackageBootstrap implements PackageBootstrapInterface
 {
@@ -31,8 +32,10 @@ final readonly class PackageBootstrap implements PackageBootstrapInterface
         // while PHP-FPM re-runs this for every request. No PSR-3 logger is
         // settled before the application's own bootstrap, so the line
         // goes where the framework's other boot reports go, in the shape
-        // of its default ErrorLogLogger.
-        if (PHP_SAPI === 'cli' || PHP_SAPI === 'frankenphp') {
+        // of its default ErrorLogLogger. TELEMETRY_BOOT_STATUS_LINE=false
+        // turns it off; it is not otherwise suppressed, because the
+        // "disabled" line is how a missing endpoint shows up.
+        if ((PHP_SAPI === 'cli' || PHP_SAPI === 'frankenphp') && $config->bool('TELEMETRY_BOOT_STATUS_LINE', true)) {
             error_log('[info] ' . TracerFactory::statusLine($config));
         }
 

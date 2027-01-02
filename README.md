@@ -133,6 +133,14 @@ vocabulary falls back to, is stated once at
 | `OTEL_EXPORTER_OTLP_HEADERS` | none | Export headers, `key=value,key2=value2`, for a hosted backend's auth. |
 | `OTEL_TRACES_SAMPLER` | `parentbased_always_on` | Standard sampler names; `traceidratio` + `OTEL_TRACES_SAMPLER_ARG` for a rate. |
 | `OTEL_TRACES_SAMPLER_ARG` | `1.0` | Ratio for the `traceidratio` samplers, `0` to `1`. |
+| `TELEMETRY_BOOT_STATUS_LINE` | `true` | `false` turns off the boot status line. |
+
+### Boot status line
+
+Each CLI process and FrankenPHP worker writes one `error_log()` line at
+boot saying whether tracing is enabled, including when it is disabled.
+Set `TELEMETRY_BOOT_STATUS_LINE=false` to turn it off. Destination and
+details: [kinetis.dev/docs/telemetry.html](https://kinetis.dev/docs/telemetry.html#boot-status-line).
 
 Export never follows a redirect and never retries. A redirect, an error
 response, or a spent budget is one logged export failure, and the batch

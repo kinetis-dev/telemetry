@@ -45,6 +45,13 @@ final class PackageBootstrapTest extends TestCase
         );
     }
 
+    public function test_the_status_line_is_off_when_the_key_is_false(): void
+    {
+        new PackageBootstrap()->register(new AppScope(), new Config(['TELEMETRY_BOOT_STATUS_LINE' => 'false']));
+
+        self::assertSame([], $this->loggedLines());
+    }
+
     public function test_boot_with_an_endpoint_logs_the_destination_service_and_sampler(): void
     {
         new PackageBootstrap()->register(new AppScope(), new Config([
